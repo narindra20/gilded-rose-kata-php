@@ -49,9 +49,9 @@ final class GildedRose
         }
 
         if ($item->name === self::CONJURED) {
-            return new ConjuredItemUpdater();
+            return new DegradingItemUpdater(2);
         }
 
-        return new NormalItemUpdater();
+        return new DegradingItemUpdater(1);
     }
 }
