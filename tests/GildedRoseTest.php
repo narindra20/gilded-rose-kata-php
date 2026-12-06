@@ -11,18 +11,14 @@ use PHPUnit\Framework\TestCase;
 class GildedRoseTest extends TestCase
 {
     private const NORMAL = '+5 Dexterity Vest';
+
     private const BRIE = 'Aged Brie';
+
     private const SULFURAS = 'Sulfuras, Hand of Ragnaros';
+
     private const BACKSTAGE = 'Backstage passes to a TAFKAL80ETC concert';
+
     private const CONJURED = 'Conjured Mana Cake';
-
-    private function updateOnce(string $name, int $sellIn, int $quality): Item
-    {
-        $items = [new Item($name, $sellIn, $quality)];
-        (new GildedRose($items))->updateQuality();
-
-        return $items[0];
-    }
 
     public function testNormalItemLosesOneQualityBeforeExpiry(): void
     {
@@ -62,7 +58,7 @@ class GildedRoseTest extends TestCase
         $this->assertSame(50, $this->updateOnce(self::BRIE, 0, 49)->quality);
     }
 
-        public function testExpiredBrieReachesFiftyButNeverMore(): void
+    public function testExpiredBrieReachesFiftyButNeverMore(): void
     {
         $this->assertSame(50, $this->updateOnce(self::BRIE, 0, 48)->quality);
     }
@@ -107,5 +103,34 @@ class GildedRoseTest extends TestCase
     {
         $this->assertSame(19, $this->updateOnce(self::CONJURED, 10, 20)->quality);
         $this->assertSame(18, $this->updateOnce(self::CONJURED, 0, 20)->quality);
+    }
+
+    public function testConjuredLosesTwoQualityBeforeExpiry(): void
+    {
+        $this->assertSame(18, $this->updateOnce(self::CONJURED, 10, 20)->quality);
+    }
+
+    public function testConjuredLosesFourQualityOnceExpired(): void
+    {
+        $this->assertSame(16, $this->updateOnce(self::CONJURED, 0, 20)->quality);
+    }
+
+    public function testConjuredQualityIsNeverNegative(): void
+    {
+        $this->assertSame(0, $this->updateOnce(self::CONJURED, 10, 0)->quality);
+        $this->assertSame(0, $this->updateOnce(self::CONJURED, 0, 3)->quality);
+    }
+
+    public function testConjuredWithOneQualityLeftDropsToZero(): void
+    {
+        $this->assertSame(0, $this->updateOnce(self::CONJURED, 10, 1)->quality);
+    }
+
+    private function updateOnce(string $name, int $sellIn, int $quality): Item
+    {
+        $items = [new Item($name, $sellIn, $quality)];
+        (new GildedRose($items))->updateQuality();
+
+        return $items[0];
     }
 }
