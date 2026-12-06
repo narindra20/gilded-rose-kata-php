@@ -16,10 +16,6 @@ final class GildedRose
 
     private const MAX_QUALITY = 50;
 
-    private const BACKSTAGE_DOUBLE_INCREASE_THRESHOLD = 11;
-
-    private const BACKSTAGE_TRIPLE_INCREASE_THRESHOLD = 6;
-
     /**
      * @param Item[] $items
      */
@@ -71,55 +67,12 @@ final class GildedRose
 
     private function updateQualityForTheDay(Item $item): void
     {
-        if ($item->name === self::AGED_BRIE) {
-            $this->increaseQuality($item);
-
-            return;
-        }
-
-        if ($item->name === self::BACKSTAGE_PASSES) {
-            $this->updateBackstagePassesQuality($item);
-
-            return;
-        }
-
         $this->decreaseQuality($item);
-    }
-
-    private function updateBackstagePassesQuality(Item $item): void
-    {
-        $this->increaseQuality($item);
-
-        if ($item->sellIn < self::BACKSTAGE_DOUBLE_INCREASE_THRESHOLD) {
-            $this->increaseQuality($item);
-        }
-        if ($item->sellIn < self::BACKSTAGE_TRIPLE_INCREASE_THRESHOLD) {
-            $this->increaseQuality($item);
-        }
     }
 
     private function updateQualityForExpiredItem(Item $item): void
     {
-        if ($item->name === self::AGED_BRIE) {
-            $this->increaseQuality($item);
-
-            return;
-        }
-
-        if ($item->name === self::BACKSTAGE_PASSES) {
-            $item->quality = self::MIN_QUALITY;
-
-            return;
-        }
-
         $this->decreaseQuality($item);
-    }
-
-    private function increaseQuality(Item $item): void
-    {
-        if ($item->quality < self::MAX_QUALITY) {
-            $item->quality = $item->quality + 1;
-        }
     }
 
     private function decreaseQuality(Item $item): void
