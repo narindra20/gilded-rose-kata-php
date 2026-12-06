@@ -37,7 +37,10 @@ final class GildedRose
 
     private function updateItem(Item $item): void
     {
-        if ($item->name === self::SULFURAS) {
+        $updater = $this->updaterFor($item);
+        if ($updater !== null) {
+            $updater->update($item);
+
             return;
         }
 
@@ -47,6 +50,15 @@ final class GildedRose
         if ($this->isExpired($item)) {
             $this->updateQualityForExpiredItem($item);
         }
+    }
+
+    private function updaterFor(Item $item): ?ItemUpdater
+    {
+        if ($item->name === self::SULFURAS) {
+            return new SulfurasUpdater();
+        }
+
+        return null;
     }
 
     private function updateQualityForTheDay(Item $item): void
