@@ -12,10 +12,6 @@ final class GildedRose
 
     private const BACKSTAGE_PASSES = 'Backstage passes to a TAFKAL80ETC concert';
 
-    private const MIN_QUALITY = 0;
-
-    private const MAX_QUALITY = 50;
-
     /**
      * @param Item[] $items
      */
@@ -33,22 +29,10 @@ final class GildedRose
 
     private function updateItem(Item $item): void
     {
-        $updater = $this->updaterFor($item);
-        if ($updater !== null) {
-            $updater->update($item);
-
-            return;
-        }
-
-        $this->updateQualityForTheDay($item);
-        $item->sellIn = $item->sellIn - 1;
-
-        if ($this->isExpired($item)) {
-            $this->updateQualityForExpiredItem($item);
-        }
+        $this->updaterFor($item)->update($item);
     }
 
-    private function updaterFor(Item $item): ?ItemUpdater
+    private function updaterFor(Item $item): ItemUpdater
     {
         if ($item->name === self::SULFURAS) {
             return new SulfurasUpdater();
@@ -62,28 +46,6 @@ final class GildedRose
             return new BackstagePassesUpdater();
         }
 
-        return null;
-    }
-
-    private function updateQualityForTheDay(Item $item): void
-    {
-        $this->decreaseQuality($item);
-    }
-
-    private function updateQualityForExpiredItem(Item $item): void
-    {
-        $this->decreaseQuality($item);
-    }
-
-    private function decreaseQuality(Item $item): void
-    {
-        if ($item->quality > self::MIN_QUALITY) {
-            $item->quality = $item->quality - 1;
-        }
-    }
-
-    private function isExpired(Item $item): bool
-    {
-        return $item->sellIn < 0;
+        return new NormalItemUpdater();
     }
 }
