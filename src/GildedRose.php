@@ -58,6 +58,10 @@ final class GildedRose
             return new SulfurasUpdater();
         }
 
+        if ($item->name === self::AGED_BRIE) {
+            return new AgedBrieUpdater();
+        }
+
         return null;
     }
 
