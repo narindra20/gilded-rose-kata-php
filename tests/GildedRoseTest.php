@@ -120,6 +120,20 @@ class GildedRoseTest extends TestCase
         $this->assertSame(0, $this->updateOnce(self::CONJURED, 10, 1)->quality);
     }
 
+    public function testNullItemIsRejected(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+
+        new GildedRose([null]);
+    }
+
+    public function testItemWithoutNameIsRejected(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+
+        new GildedRose([new Item('', 10, 20)]);
+    }
+
     private function updateOnce(string $name, int $sellIn, int $quality): Item
     {
         $items = [new Item($name, $sellIn, $quality)];
