@@ -6,6 +6,15 @@ namespace GildedRose;
 
 final class GildedRose
 {
+    private const AGED_BRIE = 'Aged Brie';
+    private const SULFURAS = 'Sulfuras, Hand of Ragnaros';
+    private const BACKSTAGE_PASSES = 'Backstage passes to a TAFKAL80ETC concert';
+
+    private const MIN_QUALITY = 0;
+    private const MAX_QUALITY = 50;
+    private const BACKSTAGE_DOUBLE_INCREASE_THRESHOLD = 11;
+    private const BACKSTAGE_TRIPLE_INCREASE_THRESHOLD = 6;
+
     /**
      * @param Item[] $items
      */
@@ -17,23 +26,23 @@ final class GildedRose
     public function updateQuality(): void
     {
         foreach ($this->items as $item) {
-            if ($item->name != 'Aged Brie' and $item->name != 'Backstage passes to a TAFKAL80ETC concert') {
-                if ($item->quality > 0) {
-                    if ($item->name != 'Sulfuras, Hand of Ragnaros') {
+            if ($item->name != self::AGED_BRIE and $item->name != self::BACKSTAGE_PASSES) {
+                if ($item->quality > self::MIN_QUALITY) {
+                    if ($item->name != self::SULFURAS) {
                         $item->quality = $item->quality - 1;
                     }
                 }
             } else {
-                if ($item->quality < 50) {
+                if ($item->quality < self::MAX_QUALITY) {
                     $item->quality = $item->quality + 1;
-                    if ($item->name == 'Backstage passes to a TAFKAL80ETC concert') {
-                        if ($item->sellIn < 11) {
-                            if ($item->quality < 50) {
+                    if ($item->name == self::BACKSTAGE_PASSES) {
+                        if ($item->sellIn < self::BACKSTAGE_DOUBLE_INCREASE_THRESHOLD) {
+                            if ($item->quality < self::MAX_QUALITY) {
                                 $item->quality = $item->quality + 1;
                             }
                         }
-                        if ($item->sellIn < 6) {
-                            if ($item->quality < 50) {
+                        if ($item->sellIn < self::BACKSTAGE_TRIPLE_INCREASE_THRESHOLD) {
+                            if ($item->quality < self::MAX_QUALITY) {
                                 $item->quality = $item->quality + 1;
                             }
                         }
@@ -41,15 +50,15 @@ final class GildedRose
                 }
             }
 
-            if ($item->name != 'Sulfuras, Hand of Ragnaros') {
+            if ($item->name != self::SULFURAS) {
                 $item->sellIn = $item->sellIn - 1;
             }
 
             if ($item->sellIn < 0) {
-                if ($item->name != 'Aged Brie') {
-                    if ($item->name != 'Backstage passes to a TAFKAL80ETC concert') {
-                        if ($item->quality > 0) {
-                            if ($item->name != 'Sulfuras, Hand of Ragnaros') {
+                if ($item->name != self::AGED_BRIE) {
+                    if ($item->name != self::BACKSTAGE_PASSES) {
+                        if ($item->quality > self::MIN_QUALITY) {
+                            if ($item->name != self::SULFURAS) {
                                 $item->quality = $item->quality - 1;
                             }
                         }
@@ -57,7 +66,7 @@ final class GildedRose
                         $item->quality = $item->quality - $item->quality;
                     }
                 } else {
-                    if ($item->quality < 50) {
+                    if ($item->quality < self::MAX_QUALITY) {
                         $item->quality = $item->quality + 1;
                     }
                 }
