@@ -25,31 +25,21 @@ final class GildedRose
     public function updateQuality(): void
     {
         foreach ($this->items as $item) {
-            $this->updateItem($item);   
-    }
+            $this->updateItem($item);
+        }
     }
 
     private function updateItem(Item $item): void
-    { 
+    {
         if ($item->name === self::SULFURAS) {
-           return;
-        }                                  
-    
-        $this->updateQualityForTheDay($item);
-        $item->sellIn = $item->sellIn - 1;  
+            return;
+        }
 
-            if ($this->isExpired($item)) {
-                if ($item->name !== self::AGED_BRIE) {
-                    if ($item->name !== self::BACKSTAGE_PASSES) {
-                        if ($item->name !== self::SULFURAS) {
-                            $this->decreaseQuality($item);
-                        }
-                    } else {
-                        $item->quality = self::MIN_QUALITY;
-                    }
-                } else {
-                    $this->increaseQuality($item);
-            }
+        $this->updateQualityForTheDay($item);
+        $item->sellIn = $item->sellIn - 1;
+
+        if ($this->isExpired($item)) {
+            $this->updateQualityForExpiredItem($item);
         }
     }
 
@@ -72,6 +62,23 @@ final class GildedRose
                 }
             }
         }
+    }
+
+    private function updateQualityForExpiredItem(Item $item): void
+    {
+        if ($item->name === self::AGED_BRIE) {
+            $this->increaseQuality($item);
+
+            return;
+        }
+
+        if ($item->name === self::BACKSTAGE_PASSES) {
+            $item->quality = self::MIN_QUALITY;
+
+            return;
+        }
+
+        $this->decreaseQuality($item);
     }
 
     private function increaseQuality(Item $item): void
