@@ -62,6 +62,11 @@ class GildedRoseTest extends TestCase
         $this->assertSame(50, $this->updateOnce(self::BRIE, 0, 49)->quality);
     }
 
+        public function testExpiredBrieReachesFiftyButNeverMore(): void
+    {
+        $this->assertSame(50, $this->updateOnce(self::BRIE, 0, 48)->quality);
+    }
+
     public function testSulfurasNeverChanges(): void
     {
         $item = $this->updateOnce(self::SULFURAS, 10, 80);
