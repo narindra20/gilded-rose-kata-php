@@ -12,6 +12,15 @@ final class GildedRose
     public function __construct(
         private array $items
     ) {
+        foreach ($items as $item) {
+            if (! $item instanceof Item) {
+                throw new \InvalidArgumentException('Item must not be null');
+            }
+
+            if ($item->name === '') {
+                throw new \InvalidArgumentException('Item must have a name');
+            }
+        }
     }
 
     public function updateQuality(): void
