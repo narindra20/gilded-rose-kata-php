@@ -62,6 +62,10 @@ final class GildedRose
             return new AgedBrieUpdater();
         }
 
+        if ($item->name === self::BACKSTAGE_PASSES) {
+            return new BackstagePassesUpdater();
+        }
+
         return null;
     }
 
