@@ -99,12 +99,6 @@ class GildedRoseTest extends TestCase
         $this->assertSame(50, $this->updateOnce(self::BACKSTAGE, 10, 49)->quality);
     }
 
-    public function testConjuredCurrentlyBehavesLikeANormalItem(): void
-    {
-        $this->assertSame(19, $this->updateOnce(self::CONJURED, 10, 20)->quality);
-        $this->assertSame(18, $this->updateOnce(self::CONJURED, 0, 20)->quality);
-    }
-
     public function testConjuredLosesTwoQualityBeforeExpiry(): void
     {
         $this->assertSame(18, $this->updateOnce(self::CONJURED, 10, 20)->quality);

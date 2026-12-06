@@ -12,6 +12,8 @@ final class GildedRose
 
     private const BACKSTAGE_PASSES = 'Backstage passes to a TAFKAL80ETC concert';
 
+    private const CONJURED = 'Conjured Mana Cake';
+
     /**
      * @param Item[] $items
      */
@@ -44,6 +46,10 @@ final class GildedRose
 
         if ($item->name === self::BACKSTAGE_PASSES) {
             return new BackstagePassesUpdater();
+        }
+
+        if ($item->name === self::CONJURED) {
+            return new ConjuredItemUpdater();
         }
 
         return new NormalItemUpdater();
