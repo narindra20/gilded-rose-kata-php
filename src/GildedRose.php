@@ -27,24 +27,18 @@ final class GildedRose
     {
         foreach ($this->items as $item) {
             if ($item->name != self::AGED_BRIE and $item->name != self::BACKSTAGE_PASSES) {
-                if ($item->quality > self::MIN_QUALITY) {
-                    if ($item->name != self::SULFURAS) {
-                        $item->quality = $item->quality - 1;
-                    }
+                if ($item->name != self::SULFURAS) {
+                    $this->decreaseQuality($item);
                 }
             } else {
                 if ($item->quality < self::MAX_QUALITY) {
                     $item->quality = $item->quality + 1;
                     if ($item->name == self::BACKSTAGE_PASSES) {
                         if ($item->sellIn < self::BACKSTAGE_DOUBLE_INCREASE_THRESHOLD) {
-                            if ($item->quality < self::MAX_QUALITY) {
-                                $item->quality = $item->quality + 1;
-                            }
+                            $this->increaseQuality($item);
                         }
                         if ($item->sellIn < self::BACKSTAGE_TRIPLE_INCREASE_THRESHOLD) {
-                            if ($item->quality < self::MAX_QUALITY) {
-                                $item->quality = $item->quality + 1;
-                            }
+                            $this->increaseQuality($item);
                         }
                     }
                 }
@@ -54,23 +48,38 @@ final class GildedRose
                 $item->sellIn = $item->sellIn - 1;
             }
 
-            if ($item->sellIn < 0) {
+            if ($this->isExpired($item)) {
                 if ($item->name != self::AGED_BRIE) {
                     if ($item->name != self::BACKSTAGE_PASSES) {
-                        if ($item->quality > self::MIN_QUALITY) {
-                            if ($item->name != self::SULFURAS) {
-                                $item->quality = $item->quality - 1;
-                            }
+                        if ($item->name != self::SULFURAS) {
+                            $this->decreaseQuality($item);
                         }
                     } else {
-                        $item->quality = $item->quality - $item->quality;
+                        $item->quality = self::MIN_QUALITY;
                     }
                 } else {
-                    if ($item->quality < self::MAX_QUALITY) {
-                        $item->quality = $item->quality + 1;
-                    }
+                    $this->increaseQuality($item);
                 }
             }
         }
+    }
+
+    private function increaseQuality(Item $item): void
+    {
+        if ($item->quality < self::MAX_QUALITY) {
+            $item->quality = $item->quality + 1;
+        }
+    }
+
+    private function decreaseQuality(Item $item): void
+    {
+        if ($item->quality > self::MIN_QUALITY) {
+            $item->quality = $item->quality - 1;
+        }
+    }
+
+    private function isExpired(Item $item): bool
+    {
+        return $item->sellIn < 0;
     }
 }
